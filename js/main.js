@@ -105,12 +105,10 @@
 
     (function () {
         Preloader();
-        Animation();
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            Animation();
+        }
         SmoothScroll();
         AOSStart();
     })();
 })(jQuery);
-function play() {
-            audio.play();
-            audio.loop = true;
-        }
