@@ -1,0 +1,25 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate HTML
+        run: npx --yes html-validate@8 index.html contact.html
+      - name: Syntax-check JavaScript
+        run: |
+          node --check js/main.js
+          node --check js/contact.js
+      - name: Lint PHP
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq php-cli
+          php -l contact.php
